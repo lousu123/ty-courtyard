@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>庭院涮烤坊 · 新店开业全案运营方案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans SC',sans-serif;background:#0a0e08;color:#e8f0dc;overflow-x:hidden;line-height:1.7}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#0a0e08}
+::-webkit-scrollbar-thumb{background:#2a3a1c;border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:#3a5a2c}
+
+/* ===== HERO ===== */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%, #1a2a14 0%, #0a0e08 70%)}
+.hero-bg::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");opacity:0.6;z-index:1}
+
+/* ===== FLOATING LEAVES ===== */
+.leaves{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.leaf{position:absolute;opacity:0;animation:leafFall linear infinite}
+.leaf::before{content:'🍃';font-size:18px;display:block}
+.leaf:nth-child(1){left:5%;animation-duration:12s;animation-delay:0s}
+.leaf:nth-child(2){left:20%;animation-duration:15s;animation-delay:2s;transform:scale(0.8)}
+.leaf:nth-child(3){left:35%;animation-duration:11s;animation-delay:4s}
+.leaf:nth-child(4){left:50%;animation-duration:14s;animation-delay:1s;transform:scale(1.1)}
+.leaf:nth-child(5){left:65%;animation-duration:13s;animation-delay:5s;transform:scale(0.7)}
+.leaf:nth-child(6){left:78%;animation-duration:16s;animation-delay:3s}
+.leaf:nth-child(7){left:90%;animation-duration:12s;animation-delay:6s;transform:scale(0.9)}
+.leaf:nth-child(8){left:42%;animation-duration:18s;animation-delay:7s;transform:scale(0.6)}
+.leaf:nth-child(9){left:15%;animation-duration:14s;animation-delay:8s}
+.leaf:nth-child(10){left:72%;animation-duration:11s;animation-delay:9s;transform:scale(0.8)}
+@keyframes leafFall{
+  0%{opacity:0;transform:translateY(-20px) rotate(0deg)}
+  10%{opacity:0.6}
+  90%{opacity:0.4}
+  100%{opacity:0;transform:translateY(100vh) rotate(360deg)}
+}
+
+/* ===== BAMBOO SHADOW ===== */
+.bamboo{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0.04}
+.bamboo-line{position:absolute;bottom:0;width:3px;background:linear-gradient(to top,#5a8a3a,transparent);border-radius:2px}
+.bamboo-line:nth-child(1){left:8%;height:70%;animation:bambooSway 4s ease-in-out infinite}
+.bamboo-line:nth-child(2){left:18%;height:55%;animation:bambooSway 5s ease-in-out infinite 0.5s}
+.bamboo-line:nth-child(3){left:28%;height:80%;animation:bambooSway 4.5s ease-in-out infinite 1s}
+.bamboo-line:nth-child(4){left:55%;height:60%;animation:bambooSway 5.5s ease-in-out infinite 0.3s}
+.bamboo-line:nth-child(5){left:68%;height:75%;animation:bambooSway 4s ease-in-out infinite 1.5s}
+.bamboo-line:nth-child(6){left:82%;height:50%;animation:bambooSway 5s ease-in-out infinite 0.8s}
+.bamboo-line:nth-child(7){left:92%;height:65%;animation:bambooSway 4.5s ease-in-out infinite 2s}
+.bamboo-line::after{content:'';position:absolute;top:20%;left:-2px;width:7px;height:2px;background:#5a8a3a;border-radius:1px}
+.bamboo-line:nth-child(2)::after{top:35%}
+.bamboo-line:nth-child(3)::after{top:15%}
+.bamboo-line:nth-child(4)::after{top:40%}
+.bamboo-line:nth-child(5)::after{top:25%}
+.bamboo-line:nth-child(6)::after{top:30%}
+.bamboo-line:nth-child(7)::after{top:20%}
+@keyframes bambooSway{
+  0%,100%{transform:rotate(0deg)}
+  50%{transform:rotate(1.5deg)}
+}
+
+.hero-content{position:relative;z-index:2;max-width:900px}
+
+.hero-badge{display:inline-flex;align-items:center;gap:10px;padding:8px 24px;border:1px solid rgba(90,138,58,0.4);border-radius:50px;font-size:12px;letter-spacing:3px;color:#7aaa5a;margin-bottom:36px;background:rgba(90,138,58,0.06)}
+.hero-badge::before,.hero-badge::after{content:'✦';font-size:10px}
+
+.hero h1{font-family:'Noto Serif SC',serif;font-size:clamp(56px,9vw,110px);font-weight:900;line-height:1.05;margin-bottom:8px;background:linear-gradient(135deg,#e8f0dc 0%,#8aba6a 40%,#5a8a3a 70%,#3a6a2a 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero h2{font-family:'Noto Serif SC',serif;font-size:clamp(22px,3.5vw,42px);font-weight:600;color:#e8f0dc;margin-bottom:8px}
+.hero-sub{font-size:18px;color:#7aaa5a;margin-bottom:28px;font-family:'Ma Shan Zheng',cursive;letter-spacing:4px}
+
+.hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 28px;margin-bottom:32px}
+.hero-meta span{display:flex;align-items:center;gap:6px;font-size:14px;color:#90a080}
+.hero-meta .hl{color:#7aaa5a;font-weight:600}
+
+.hero-desc{font-size:16px;color:#7a8a6a;max-width:560px;margin:0 auto 40px}
+
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.btn{padding:14px 36px;border-radius:50px;font-size:14px;font-weight:600;cursor:pointer;transition:all .3s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-primary{background:linear-gradient(135deg,#5a8a3a,#7aaa5a);color:#0a0e08;border:none}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(90,138,58,0.3)}
+.btn-outline{background:transparent;color:#7aaa5a;border:1px solid rgba(90,138,58,0.4)}
+.btn-outline:hover{background:rgba(90,138,58,0.1);border-color:#7aaa5a}
+
+.scroll-down{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;color:#4a5a3a;font-size:11px;letter-spacing:2px;animation:bounce 2s infinite}
+.scroll-line{width:1px;height:30px;background:linear-gradient(to bottom,#7aaa5a,transparent)}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* ===== SECTION ===== */
+.section{padding:80px 20px;max-width:1200px;margin:0 auto}
+.section-dark{background:linear-gradient(180deg,#0d100a,#0a0e08);border-top:1px solid #1a2a14;border-bottom:1px solid #1a2a14}
+
+.section-head{text-align:center;margin-bottom:56px}
+.section-tag{display:inline-block;font-size:12px;letter-spacing:3px;color:#7aaa5a;margin-bottom:12px}
+.section-title{font-family:'Noto Serif SC',serif;font-size:clamp(26px,3.5vw,38px);font-weight:700;margin-bottom:12px}
+.section-desc{font-size:14px;color:#7a8a6a;max-width:580px;margin:0 auto}
+
+/* ===== OVERVIEW CARDS ===== */
+.overview-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px}
+@media(max-width:900px){.overview-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.overview-grid{grid-template-columns:1fr}}
+
+.ov-card{background:#0e120a;border:1px solid #1a2a14;border-radius:16px;padding:28px 20px;text-align:center;transition:all .3s}
+.ov-card:hover{border-color:#5a8a3a;transform:translateY(-4px);box-shadow:0 8px 30px rgba(90,138,58,0.08)}
+.ov-num{font-size:32px;font-weight:700;color:#7aaa5a;margin-bottom:4px}
+.ov-label{font-size:12px;color:#7a8a6a;margin-bottom:4px}
+.ov-sub{font-size:13px;color:#4a5a3a}
+
+/* ===== CHAPTER CARD ===== */
+.chapter{border:1px solid #1a2a14;border-radius:20px;margin-bottom:28px;overflow:hidden;transition:all .3s}
+.chapter:hover{border-color:rgba(90,138,58,0.2);box-shadow:0 4px 20px rgba(0,0,0,0.3)}
+.chapter-header{display:flex;align-items:center;gap:20px;padding:24px 32px;cursor:pointer;background:#0e120a;transition:background .3s;user-select:none}
+.chapter-header:hover{background:#141a10}
+.chapter.active .chapter-header{background:#141a10;border-bottom:1px solid #1a2a14}
+.chapter-num{font-family:'Noto Serif SC',serif;font-size:36px;font-weight:900;color:rgba(90,138,58,0.15);min-width:60px;line-height:1}
+.chapter-title{flex:1}
+.chapter-title h3{font-size:18px;font-weight:600;color:#e8f0dc}
+.chapter-title p{font-size:13px;color:#7a8a6a}
+.chapter-arrow{font-size:18px;color:#4a5a3a;transition:transform .3s}
+.chapter.active .chapter-arrow{transform:rotate(180deg);color:#7aaa5a}
+.chapter-body{display:none;padding:0 32px 32px;background:#0e120a}
+.chapter.active .chapter-body{display:block;animation:fadeIn .4s}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+
+.chapter-body h4{color:#7aaa5a;font-size:15px;margin:24px 0 10px;font-weight:600}
+.chapter-body h4:first-child{margin-top:8px}
+.chapter-body p{font-size:14px;color:#90a080;margin-bottom:12px;line-height:1.8}
+.chapter-body ul{padding-left:20px;margin-bottom:16px}
+.chapter-body li{font-size:13px;color:#90a080;margin-bottom:6px;line-height:1.6}
+
+/* ===== TABLE ===== */
+.chapter-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px;border-radius:12px;overflow:hidden}
+.chapter-table th{background:rgba(90,138,58,0.08);color:#7aaa5a;padding:10px 14px;text-align:left;font-weight:600;border-bottom:1px solid #1a2a14}
+.chapter-table td{padding:10px 14px;border-bottom:1px solid #0e120a;color:#90a080}
+.chapter-table tr:last-child td{border-bottom:none}
+.chapter-table tr:hover td{background:rgba(90,138,58,0.03)}
+
+/* ===== TAGS ===== */
+.tag-group{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.tag{display:inline-block;padding:4px 12px;border-radius:50px;font-size:11px;border:1px solid rgba(90,138,58,0.15);color:#7aaa5a;background:rgba(90,138,58,0.04)}
+
+/* ===== FEATURE GRID ===== */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0}
+@media(max-width:700px){.feat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:400px){.feat-grid{grid-template-columns:1fr}}
+.feat-card{background:rgba(90,138,58,0.03);border:1px solid rgba(90,138,58,0.08);border-radius:12px;padding:20px;text-align:center}
+.feat-card .icon{font-size:28px;margin-bottom:8px}
+.feat-card h5{font-size:13px;color:#e8f0dc;margin-bottom:4px}
+.feat-card p{font-size:11px;color:#7a8a6a}
+
+/* ===== PRICE CARD ===== */
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:16px 0}
+.price-card{background:rgba(90,138,58,0.03);border:1px solid rgba(90,138,58,0.1);border-radius:14px;padding:24px;position:relative;text-align:center}
+.price-card.best{border-color:#5a8a3a;background:rgba(90,138,58,0.06)}
+.price-badge{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#5a8a3a,#7aaa5a);color:#0a0e08;font-size:10px;padding:4px 14px;border-radius:50px;font-weight:600}
+.price-name{font-size:16px;font-weight:600;color:#e8f0dc;margin-bottom:4px}
+.price-amt{font-size:32px;font-weight:700;color:#7aaa5a;margin:8px 0}
+.price-amt small{font-size:16px;font-weight:400;color:#7a8a6a}
+.price-items{text-align:left;padding-left:16px}
+.price-items li{font-size:12px;color:#90a080;margin-bottom:4px}
+.price-desc{font-size:12px;color:#4a5a3a;margin-top:10px}
+
+/* ===== TIMELINE ===== */
+.timeline{display:flex;justify-content:space-between;gap:12px;margin:20px 0;flex-wrap:wrap}
+.timeline-item{flex:1;min-width:120px;text-align:center;padding:16px 12px;background:rgba(90,138,58,0.03);border:1px solid rgba(90,138,58,0.08);border-radius:12px}
+.timeline-item .tl-date{font-size:12px;color:#7aaa5a;font-weight:600}
+.timeline-item .tl-label{font-size:12px;color:#7a8a6a;margin:4px 0}
+.timeline-item .tl-items{font-size:11px;color:#4a5a3a;line-height:1.5}
+
+/* ===== KEYWORD GRID ===== */
+.kw-group{margin-bottom:20px}
+.kw-group h5{font-size:13px;color:#7aaa5a;margin-bottom:8px}
+.kw-group .tags{display:flex;flex-wrap:wrap;gap:6px}
+.kw-group .tags span{padding:3px 10px;border-radius:50px;font-size:11px;background:rgba(90,138,58,0.04);border:1px solid rgba(90,138,58,0.1);color:#90a080}
+
+/* ===== RISK ===== */
+.risk-card{display:flex;align-items:flex-start;gap:16px;padding:16px 20px;background:rgba(90,138,58,0.03);border:1px solid rgba(90,138,58,0.08);border-radius:12px;margin-bottom:12px}
+.risk-level{font-size:12px;font-weight:600;padding:2px 10px;border-radius:50px;min-width:44px;text-align:center}
+.risk-level.high{background:rgba(200,50,50,0.15);color:#e06060;border:1px solid rgba(200,50,50,0.2)}
+.risk-level.mid{background:rgba(90,138,58,0.12);color:#7aaa5a;border:1px solid rgba(90,138,58,0.2)}
+.risk-level.low{background:rgba(80,180,80,0.1);color:#70b070;border:1px solid rgba(80,180,80,0.15)}
+.risk-content{flex:1}
+.risk-content h5{font-size:14px;color:#e8f0dc;margin-bottom:4px}
+.risk-content p{font-size:12px;color:#7a8a6a;line-height:1.6}
+
+/* ===== SLOGAN CARD ===== */
+.slogan-box{border-left:3px solid #5a8a3a;padding:14px 20px;margin:12px 0;background:rgba(90,138,58,0.04);border-radius:0 10px 10px 0}
+.slogan-box p{font-family:'Ma Shan Zheng',cursive;font-size:18px;color:#e8f0dc;letter-spacing:2px}
+.slogan-box .rec{font-size:11px;color:#7aaa5a;margin-top:6px}
+
+/* ===== KPI TABLE ===== */
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}
+@media(max-width:700px){.kpi-grid{grid-template-columns:1fr}}
+.kpi-card{background:rgba(90,138,58,0.03);border:1px solid rgba(90,138,58,0.08);border-radius:14px;padding:20px;text-align:center}
+.kpi-card h5{font-size:12px;color:#7a8a6a;margin-bottom:8px}
+.kpi-row{display:flex;justify-content:space-around;font-size:12px;color:#90a080}
+.kpi-row .val{color:#7aaa5a;font-weight:600}
+
+/* ===== CTA ===== */
+.cta-box{text-align:center;margin-top:48px;padding:40px 32px;background:rgba(90,138,58,0.03);border:1px solid rgba(90,138,58,0.1);border-radius:20px}
+.cta-box .cta-tag{font-size:14px;color:#7aaa5a;margin-bottom:8px}
+.cta-box h3{font-family:'Noto Serif SC',serif;font-size:24px;font-weight:700;margin-bottom:8px}
+.cta-box .cta-p{font-size:14px;color:#7a8a6a;margin-bottom:20px}
+.cta-box .cta-stats{display:flex;gap:24px;justify-content:center;margin-top:20px;font-size:12px;color:#4a5a3a}
+.cta-box .cta-stats b{color:#7aaa5a}
+
+/* ===== FOOTER ===== */
+.footer{padding:60px 20px 36px;text-align:center;border-top:1px solid #1a2a14;max-width:1200px;margin:0 auto}
+.footer h3{font-family:'Noto Serif SC',serif;font-size:22px;background:linear-gradient(135deg,#8aba6a,#5a8a3a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px}
+.footer p{font-size:13px;color:#4a5a3a;margin-bottom:4px}
+.footer .conf{padding:14px 20px;border:1px solid #1a2a14;border-radius:8px;font-size:11px;color:#4a5a3a;max-width:700px;margin:24px auto;line-height:1.6;background:rgba(90,138,58,0.02)}
+.footer .phone{font-size:13px;color:#7aaa5a;margin-top:8px}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:600px){
+  .chapter-header{padding:16px 20px}
+  .chapter-body{padding:0 20px 20px}
+  .chapter-num{font-size:28px;min-width:40px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <!-- Floating leaves -->
+  <div class="leaves">
+    <div class="leaf"></div><div class="leaf"></div><div class="leaf"></div>
+    <div class="leaf"></div><div class="leaf"></div><div class="leaf"></div>
+    <div class="leaf"></div><div class="leaf"></div><div class="leaf"></div>
+    <div class="leaf"></div>
+  </div>
+  <!-- Bamboo shadows -->
+  <div class="bamboo">
+    <div class="bamboo-line"></div><div class="bamboo-line"></div>
+    <div class="bamboo-line"></div><div class="bamboo-line"></div>
+    <div class="bamboo-line"></div><div class="bamboo-line"></div>
+    <div class="bamboo-line"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ 美团餐饮数字化解决方案 ✦</div>
+    <h1>庭院涮烤坊</h1>
+    <h2>新店开业全案运营方案</h2>
+    <p class="hero-sub">庭院深处有烟火 · 涮烤一桌两重天</p>
+    <div class="hero-meta">
+      <span>📍 南开区王顶堤街道华坪路67号</span>
+      <span>📐 <span class="hl">300㎡</span> 庭院大店</span>
+      <span>🔥 涮烤一体 · 天拖夜市</span>
+      <span>💰 人均 <span class="hl">¥80</span></span>
+    </div>
+    <p class="hero-desc">天拖夜市300㎡庭院风涮烤一体店，天拖地区唯一「涮+烤」双品类大店，打造最具烟火气的深夜食堂</p>
+    <div class="hero-actions">
+      <a href="#ch1" class="btn btn-primary">✦ 查看完整方案</a>
+      <a href="tel:13332082013" class="btn btn-outline">📞 预约顾问：13332082013</a>
+    </div>
+  </div>
+  <div class="scroll-down">
+    <span>向下滚动</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ===== OVERVIEW ===== -->
+<section class="section">
+  <div class="section-head">
+    <div class="section-tag">核心目标</div>
+    <h2 class="section-title">从零到一的蜕变目标</h2>
+    <p class="section-desc">300㎡大店 · 涮烤双品类 · 天拖夜市核心商圈</p>
+  </div>
+  <div class="overview-grid">
+    <div class="ov-card"><div class="ov-num">4.6+</div><div class="ov-label">大众点评评分</div><div class="ov-sub">目标天拖烧烤TOP2</div></div>
+    <div class="ov-card"><div class="ov-num">600单</div><div class="ov-label">月销订单</div><div class="ov-sub">到店+外卖</div></div>
+    <div class="ov-card"><div class="ov-num">1500人</div><div class="ov-label">私域会员</div><div class="ov-sub">储值锁客</div></div>
+    <div class="ov-card"><div class="ov-num">¥18万</div><div class="ov-label">月营收目标</div><div class="ov-sub">日均¥6000</div></div>
+  </div>
+</section>
+
+<!-- ===== CHAPTERS ===== -->
+<section class="section" id="ch1">
+
+  <!-- 01 -->
+  <div class="chapter active" id="c01">
+    <div class="chapter-header" onclick="toggle(this)">
+      <div class="chapter-num">01</div>
+      <div class="chapter-title">
+        <h3>项目概述</h3>
+        <p>门店定位 · 客群分析 · 商圈洞察</p>
+      </div>
+      <div class="chapter-arrow">▼</div>
+    </div>
+    <div class="chapter-body">
+
+      <h4>🏠 门店定位</h4>
+      <p>天拖夜市商圈<b>唯一300㎡庭院风涮烤一体店</b>，主打"涮+烤"双品类体验。以<b>庭院氛围+真炭火烤制+品质涮锅</b>为核心卖点，定位<b>中高端社区聚餐型餐饮</b>，人均¥80兼顾品质与体验感。</p>
+
+      <h4>👥 核心客群</h4>
+      <table class="chapter-table">
+        <tr><th>客群类型</th><th>占比</th><th>消费场景</th><th>需求特点</th></tr>
+        <tr><td>社区家庭聚餐</td><td><b>35%</b></td><td>周末家庭聚会</td><td>环境好、菜品丰富、适合老人小孩</td></tr>
+        <tr><td>年轻朋友聚会</td><td><b>30%</b></td><td>下班/周末小聚</td><td>氛围感、打卡拍照、性价比</td></tr>
+        <tr><td>公司团建</td><td><b>20%</b></td><td>部门聚餐/团建</td><td>大桌、包间、套餐省心</td></tr>
+        <tr><td>情侣约会</td><td><b>15%</b></td><td>晚餐/宵夜</td><td>环境浪漫、有特色</td></tr>
+      </table>
+
+      <h4>📍 商圈分析</h4>
+      <table class="chapter-table">
+        <tr><th>维度</th><th>数据</th></tr>
+        <tr><td>核心辐射范围</td><td><b>1.5km²</b>（王顶堤/天拖/华苑）</td></tr>
+        <tr><td>同品类竞品</td><td><b>4-5家</b>（鑫滨江、小二海鲜、刘牌牌等）</td></tr>
+        <tr><td>周边常住人口</td><td><b>5-8万</b></td></tr>
+        <tr><td>日均目标客流</td><td><b>100-150人</b></td></tr>
+        <tr><td>优势时段</td><td><b>晚餐17:00-21:00 + 宵夜21:00-24:00</b></td></tr>
+      </table>
+
+    </div>
+  </div>
+
+  <!-- 02 -->
+  <div class="chapter" id="c02">
+    <div class="chapter-header" onclick="toggle(this)">
+      <div class="chapter-num">02</div>
+      <div class="chapter-title">
+        <h3>差异化策略</h3>
+        <p>竞品对比 · 核心卖点 · 品牌定位</p>
+      </div>
+      <div class="chapter-arrow">▼</div>
+    </div>
+    <div class="chapter-body">
+
+      <h4>🔍 周边竞品对比分析</h4>
+      <table class="chapter-table">
+        <tr><th>竞品</th><th>类型</th><th>人均</th><th>优势</th><th>劣势</th><th>评分</th></tr>
+        <tr><td>鑫·滨江烧烤</td><td>传统烧烤</td><td>¥60-85</td><td>天拖一哥，13000+评价</td><td>环境一般，排队久</td><td>⭐4.6</td></tr>
+        <tr><td>小二海鲜烧烤融合菜</td><td>海鲜+烧烤</td><td>¥75-88</td><td>品类丰富</td><td>价格偏高</td><td>⭐4.5</td></tr>
+        <tr><td>刘牌牌小炉子烧烤</td><td>自助烧烤</td><td>¥70-90</td><td>自己动手有趣</td><td>品质参差</td><td>⭐4.3</td></tr>
+        <tr><td>冰城串吧(王顶堤店)</td><td>传统烧烤</td><td>¥56</td><td>价格低，营业至凌晨3点</td><td>环境老旧</td><td>⭐4.0</td></tr>
+        <tr><td style="color:#7aaa5a"><b>🔥 庭院涮烤坊（目标）</b></td><td><b>涮烤一体</b></td><td><b>¥80</b></td><td><b>300㎡大店+庭院氛围+双品类</b></td><td><b>新店待建立口碑</b></td><td><b style="color:#7aaa5a">目标4.6+</b></td></tr>
+      </table>
+
+      <h4>🏆 四大核心卖点</h4>
+      <div class="feat-grid" style="grid-template-columns:repeat(2,1fr)">
+        <div class="feat-card"><div class="icon">🏠</div><h5>庭院氛围</h5><p>300㎡庭院风设计，暖黄灯光+绿植+户外感，打卡属性拉满</p></div>
+        <div class="feat-card"><div class="icon">🔥</div><h5>涮烤双品类</h5><p>天拖唯一涮烤一体店，一桌两吃，满足不同口味</p></div>
+        <div class="feat-card"><div class="icon">🥩</div><h5>真炭火烤制</h5><p>坚持传统炭火工艺，烟火气十足，区别于电烤竞品</p></div>
+        <div class="feat-card"><div class="icon">💰</div><h5>人均¥80</h5><p>300㎡大店但人均适中，品质感+性价比兼具</p></div>
+      </div>
+
+      <h4>📢 品牌Slogan候选</h4>
+      <div class="slogan-box"><p>「庭院深处有烟火，涮烤一桌两重天」</p><div class="rec">★ 推荐 — 有画面感，突出"庭院"+"涮烤"双核心</div></div>
+      <div class="slogan-box" style="border-left-color:#4a5a3a"><p>「来庭院，涮着吃烤着吃，怎么都好吃」</p></div>
+      <div class="slogan-box" style="border-left-color:#4a5a3a"><p>「天拖300㎡庭院，涮烤自由」</p></div>
+
+    </div>
+  </div>
+
+  <!-- 03 -->
+  <div class="chapter" id="c03">
+    <div class="chapter-header" onclick="toggle(this)">
+      <div class="chapter-num">03</div>
+      <div class="chapter-title">
+        <h3>套餐定价</h3>
+        <p>引流套餐 · 主力套餐 · 高客单套餐</p>
+      </div>
+      <div class="chapter-arrow">▼</div>
+    </div>
+    <div class="chapter-body">
+
+      <h4>🎯 三级套餐阶梯</h4>
+      <div class="price-grid">
+        <div class="price-card">
+          <div class="price-name">🪝 引流款</div>
+          <div class="price-amt">¥1.99<small>/串</small></div>
+          <ul class="price-items">
+            <li>精选羊肉串 × 1支起点</li>
+            <li>可无限叠加追加</li>
+            <li>新鲜现烤 · 限堂食</li>
+          </ul>
+          <div class="price-desc">零门槛引流，用超低价羊肉串拉新客进店</div>
+        </div>
+        <div class="price-card best">
+          <div class="price-badge">🔥 最受欢迎</div>
+          <div class="price-name">💥 爆款</div>
+          <div class="price-amt">¥128</div>
+          <ul class="price-items">
+            <li>精选烤串 × 10串</li>
+            <li>涮锅锅底 × 1</li>
+            <li>涮菜拼盘 × 1</li>
+            <li>饮品 × 2</li>
+          </ul>
+          <div class="price-desc">双人约会/朋友小聚首选，性价比之王</div>
+        </div>
+        <div class="price-card">
+          <div class="price-name">🏆 豪华款</div>
+          <div class="price-amt">¥258</div>
+          <ul class="price-items">
+            <li>精选烤串 × 20串</li>
+            <li>涮锅锅底 × 1</li>
+            <li>涮菜拼盘 × 2</li>
+            <li>整条烤鱼 × 1</li>
+            <li>饮品 × 4</li>
+          </ul>
+          <div class="price-desc">家庭聚餐/公司团建，一站式豪华体验</div>
+        </div>
+        <div class="price-card">
+          <div class="price-name">🌙 深夜款</div>
+          <div class="price-amt">¥58</div>
+          <ul class="price-items">
+            <li>烤串 × 5串</li>
+            <li>涮锅小份</li>
+            <li>啤酒 × 1</li>
+          </ul>
+          <div class="price-desc">宵夜时段引流（晚10点后），提升翻台率</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 04 -->
+  <div class="chapter" id="c04">
+    <div class="chapter-header" onclick="toggle(this)">
+      <div class="chapter-num">04</div>
+      <div class="chapter-title">
+        <h3>获客营销</h3>
+        <p>大众点评 · 开业活动 · 三个月冲刺</p>
+      </div>
+      <div class="chapter-arrow">▼</div>
+    </div>
+    <div class="chapter-body">
+
+      <h4>📱 大众点评三个月冲刺计划</h4>
+      <table class="chapter-table">
+        <tr><th>阶段</th><th>评分目标</th><th>榜单目标</th><th>核心动作</th></tr>
+        <tr><td><b>第1个月</b></td><td>⭐4.5</td><td>南开区新店榜TOP10</td><td>邀请10位KOC探店，积累30+评价，好评送小菜</td></tr>
+        <tr><td><b>第2个月</b></td><td>⭐4.6</td><td>南开区烧烤榜TOP5</td><td>晒图有礼活动，积累100+评价，差评24h回复</td></tr>
+        <tr><td><b>第3个月</b></td><td>⭐4.6+</td><td>天拖烧烤TOP2</td><td>冲刺必吃榜提名，积累200+评价，老客回访</td></tr>
+      </table>
+
+      <h4>🎉 开业活动三板斧</h4>
+      <table class="chapter-table">
+        <tr><th>活动</th><th>内容</th><th>目的</th></tr>
+        <tr><td>🎁 <b>到店免费试吃</b></td><td>开业3天，每桌赠招牌烤串2串+涮品1份</td><td>拉新客进店</td></tr>
+        <tr><td>💳 <b>储值翻倍</b></td><td>充500送100，充1000送250</td><td>锁客</td></tr>
+        <tr><td>📸 <b>朋友圈集赞</b></td><td>集满38赞送双人套餐¥128</td><td>裂变传播</td></tr>
+        <tr><td>🍺 <b>啤酒秒杀</b></td><td>¥1/杯（限首月）</td><td>超级引流</td></tr>
+      </table>
+
+      <h4>🎬 短视频引流矩阵</h4>
+      <ul>
+        <li><b>抖音/小红书</b>：每周发布庭院夜景+涮烤同框+食材溯源视频</li>
+        <li><b>KOC合作</b>：首月5个KOC探店，预算¥2,000</li>
+        <li><b>话题标签</b>：#天拖新发现 #天津庭院涮烤 #天拖深夜食堂 #涮烤一体</li>
+      </ul>
+
+      <h4>📝 评价内容引导方向</h4>
+      <div class="feat-grid" style="grid-template-columns:repeat(2,1fr)">
+        <div class="feat-card"><div class="icon">🥩</div><h5>食材新鲜类</h5><p>"牛羊肉都是现切现烤，涮锅的菜也很新鲜，完全没有冷冻味"</p></div>
+        <div class="feat-card"><div class="icon">💰</div><h5>性价比类</h5><p>"人均80在天拖能吃到涮烤一体的300㎡大店，值了"</p></div>
+        <div class="feat-card"><div class="icon">🏠</div><h5>环境氛围类</h5><p>"庭院氛围太棒了，晚上灯光一开特别有感觉，拍照绝了"</p></div>
+        <div class="feat-card"><div class="icon">🔥</div><h5>涮烤特色类</h5><p>"天拖唯一能涮能烤的店，一桌两吃太爽了"</p></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 05 -->
+  <div class="chapter" id="c05">
+    <div class="chapter-header" onclick="toggle(this)">
+      <div class="chapter-num">05</div>
+      <div class="chapter-title">
+        <h3>会员锁客</h3>
+        <p>储值方案 · 复购策略 · 会员权益</p>
+      </div>
+      <div class="chapter-arrow">▼</div>
+    </div>
+    <div class="chapter-body">
+
+      <h4>💳 三级储值方案</h4>
+      <table class="chapter-table">
+        <tr><th>等级</th><th>充值</th><th>赠送</th><th>权益</th></tr>
+        <tr><td>🥉 庭院客</td><td>¥200</td><td>送¥30（+15%）</td><td>会员价</td></tr>
+        <tr><td><b>🥈 庭院常客</b></td><td><b>¥500</b></td><td><b>送¥100（+20%）</b></td><td><b>会员价+生日赠菜</b></td></tr>
+        <tr><td>🥇 庭院贵宾</td><td>¥1000</td><td>送¥250（+25%）</td><td>会员价+生日赠菜+新品试吃+优先订位</td></tr>
+      </table>
+
+      <h4>🔄 自动化复购策略</h4>
+      <table class="chapter-table">
+        <tr><th>用户分层</th><th>触发条件</th><th>自动动作</th></tr>
+        <tr><td>新客（首次消费）</td><td>结账后24h</td><td>自动发送"满100减15"复购券，7天有效</td></tr>
+        <tr><td>回头客（2-3次）</td><td>系统识别</td><td>推送储值升级邀请</td></tr>
+        <tr><td>活跃会员（月消费2次+）</td><td>每月1日</td><td>自动发放专属折扣券</td></tr>
+        <tr><td>沉睡用户（30天未到店）</td><td>满30天</td><td>推送"想你了"唤醒券，满80减15</td></tr>
+      </table>
+
+      <h4>🎁 会员权益亮点</h4>
+      <div class="feat-grid">
+        <div class="feat-card"><div class="icon">🎂</div><h5>生日特权</h5><p>生日当天享专属折扣+赠菜</p></div>
+        <div class="feat-card"><div class="icon">📱</div><h5>会员积分</h5><p>消费1元积1分，100分抵¥10</p></div>
+        <div class="feat-card"><div class="icon">⚡</div><h5>优先服务</h5><p>高峰期优先安排座位</p></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 06 -->
+  <div class="chapter" id="c06">
+    <div class="chapter-header" onclick="toggle(this)">
+      <div class="chapter-num">06</div>
+      <div class="chapter-title">
+        <h3>宣传关键词库</h3>
+        <p>平台关键词 · 短视频话题 · 口碑词</p>
+      </div>
+      <div class="chapter-arrow">▼</div>
+    </div>
+    <div class="chapter-body">
+
+      <div class="kw-group">
+        <h5>🔥 产品卖点词 — 菜单/门头/外卖标题/短视频</h5>
+        <div class="tags">
+          <span>真炭火烤制</span><span>现切现烤</span><span>涮烤一体</span><span>庭院氛围</span>
+          <span>新鲜不冷冻</span><span>烟火气十足</span><span>精选羊肉串</span><span>每日新鲜直采</span>
+          <span>一桌两吃</span><span>300㎡大店</span>
+        </div>
+      </div>
+
+      <div class="kw-group">
+        <h5>💰 性价比关键词 — 点评标题/外卖描述/朋友圈</h5>
+        <div class="tags">
+          <span>人均80元</span><span>天拖最值</span><span>量大实惠</span><span>吃到饱不贵</span>
+          <span>超值套餐</span><span>良心价格</span><span>性价比之王</span>
+        </div>
+      </div>
+
+      <div class="kw-group">
+        <h5>🏠 场景氛围词 — 抖音/小红书/朋友圈种草</h5>
+        <div class="tags">
+          <span>朋友聚会首选</span><span>家庭烧烤局</span><span>宵夜打卡地</span><span>撸串好去处</span>
+          <span>生日聚餐推荐</span><span>下班解压必去</span><span>天拖必吃烧烤</span><span>庭院打卡</span>
+        </div>
+      </div>
+
+      <div class="kw-group">
+        <h5>📍 地域定位词 — 搜索优化/关键词投放</h5>
+        <div class="tags">
+          <span>南开区烧烤</span><span>华坪路烧烤</span><span>天津烧烤推荐</span><span>天拖美食</span>
+          <span>天津宵夜推荐</span><span>天津涮烤</span><span>南开聚餐</span><span>天津烤串</span>
+        </div>
+      </div>
+
+      <div class="kw-group">
+        <h5>📢 短视频话题标签</h5>
+        <div class="tags">
+          <span>#天津烧烤 🔥</span><span>#天拖美食 🔥</span><span>#宵夜打卡 🔥</span>
+          <span>#庭院烧烤</span><span>#涮烤一体</span><span>#天津美食探店 🔥</span>
+          <span>#天津深夜食堂 🔥</span><span>#天拖新发现</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 07 -->
+  <div class="chapter" id="c07">
+    <div class="chapter-header" onclick="toggle(this)">
+      <div class="chapter-num">07</div>
+      <div class="chapter-title">
+        <h3>KDS 厨房显示系统</h3>
+        <p>出品流程 · 智能分单 · 无纸化管理</p>
+      </div>
+      <div class="chapter-arrow">▼</div>
+    </div>
+    <div class="chapter-body">
+
+      <h4>🏪 庭院涮烤坊专属场景</h4>
+      <p>300㎡大店，出品环节复杂——<b>烤串区、涮锅区、凉菜区、饮品区</b>四个工位分散。KDS系统实现前后厨实时联动，彻底解决漏单、混单、催单难题。</p>
+
+      <h4>🎯 五大核心功能</h4>
+      <div class="feat-grid">
+        <div class="feat-card"><div class="icon">📋</div><h5>自动分单</h5><p>按桌号/品类自动分单到各工位</p></div>
+        <div class="feat-card"><div class="icon">⏱️</div><h5>实时计时</h5><p>每道菜自动计时，超时变色预警</p></div>
+        <div class="feat-card"><div class="icon">📂</div><h5>品类归组</h5><p>烤串/涮菜/凉菜/饮品自动分组</p></div>
+        <div class="feat-card"><div class="icon">📄</div><h5>无纸化</h5><p>告别手写小票，一键划单</p></div>
+        <div class="feat-card"><div class="icon">🤝</div><h5>多工位协同</h5><p>4个工位各自独立接单，无缝协作</p></div>
+      </div>
+
+      <h4>📊 预期效果</h4>
+      <table class="chapter-table">
+        <tr><th>指标</th><th>改善前</th><th>改善后</th></tr>
+        <tr><td>出品效率</td><td>基准</td><td><b style="color:#7aaa5a">提升40%</b></td></tr>
+        <tr><td>漏单/混单</td><td>时有发生</td><td><b style="color:#7aaa5a">归零</b></td></tr>
+        <tr><td>平均等待时间</td><td>约8min</td><td><b style="color:#7aaa5a">缩短至5min</b></td></tr>
+      </table>
+
+    </div>
+  </div>
+
+  <!-- 08 -->
+  <div class="chapter" id="c08">
+    <div class="chapter-header" onclick="toggle(this)">
+      <div class="chapter-num">08</div>
+      <div class="chapter-title">
+        <h3>美团收银系统</h3>
+        <p>一体化收银 · 营销工具 · 数据报表</p>
+      </div>
+      <div class="chapter-arrow">▼</div>
+    </div>
+    <div class="chapter-body">
+
+      <h4>🏪 庭院涮烤坊专属配置</h4>
+      <table class="chapter-table">
+        <tr><th>功能</th><th>配置方案</th></tr>
+        <tr><td><b>开业核销弹窗加购</b></td><td>核销¥128双人套餐 → 弹窗"加购朝日扎啤2杯仅¥28" → 客单价¥128→¥156</td></tr>
+        <tr><td><b>结账推储值卡</b></td><td>结账¥156 → 弹窗"充500送100，本次免单！" → 储值锁客</td></tr>
+        <tr><td><b>深夜时段自动切换</b></td><td>晚9点后自动切换深夜菜单，深夜特价+啤酒买二送一</td></tr>
+        <tr><td><b>扫码点餐</b></td><td>300㎡大店扫码点餐，高峰期减少2-3名服务员需求</td></tr>
+        <tr><td><b>数据看板</b></td><td>热销菜品TOP10、客流时段分布、客单价分布</td></tr>
+      </table>
+
+      <h4>✅ 与传统方式对比</h4>
+      <table class="chapter-table">
+        <tr><th>维度</th><th>✅ 美团收银系统</th><th>❌ 传统方式</th></tr>
+        <tr><td>收银效率</td><td>秒级结账，支持扫码/刷脸</td><td>手工记账，高峰期排队</td></tr>
+        <tr><td>外卖接单</td><td>自动接单，KDS同步出品</td><td>手动接单，易漏单</td></tr>
+        <tr><td>会员管理</td><td>系统自动储值/积分/推送</td><td>纸质会员卡，难以追踪</td></tr>
+        <tr><td>数据报表</td><td>实时查看，手机随时掌握</td><td>月底手工汇总，滞后决策</td></tr>
+      </table>
+
+      <h4>📊 收银系统赋能效率</h4>
+      <div class="feat-grid">
+        <div class="feat-card"><div class="icon">📱</div><h5>扫码点餐</h5><p>翻台效率+30%</p></div>
+        <div class="feat-card"><div class="icon">💳</div><h5>会员管理</h5><p>复购率+50%</p></div>
+        <div class="feat-card"><div class="icon">📦</div><h5>外卖接单</h5><p>营业额翻倍</p></div>
+        <div class="feat-card"><div class="icon">📊</div><h5>数据看板</h5><p>实时经营洞察</p></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 09 -->
+  <div class="chapter" id="c09">
+    <div class="chapter-header" onclick="toggle(this)">
+      <div class="chapter-num">09</div>
+      <div class="chapter-title">
+        <h3>风险提示</h3>
+        <p>风险识别 · 应对预案 · 规避策略</p>
+      </div>
+      <div class="chapter-arrow">▼</div>
+    </div>
+    <div class="chapter-body">
+
+      <div class="risk-card">
+        <div class="risk-level high">🔴高</div>
+        <div class="risk-content">
+          <h5>新店口碑建立周期</h5>
+          <p>新店开业初期缺乏评价积累，顾客决策成本高。建议开业前30天提前布局KOC探店，积累20+真实评价。</p>
+        </div>
+      </div>
+
+      <div class="risk-card">
+        <div class="risk-level mid">🟡中</div>
+        <div class="risk-content">
+          <h5>夏季旺季竞争加剧</h5>
+          <p>夏季烧烤旺季竞品也会加大营销投入。需提前锁定会员，通过储值活动建立用户粘性，降低流失风险。</p>
+        </div>
+      </div>
+
+      <div class="risk-card">
+        <div class="risk-level mid">🟡中</div>
+        <div class="risk-content">
+          <h5>300㎡大店运营成本高</h5>
+          <p>扫码点餐+智能排班控制人力成本，低谷时段做活动提升翻台率，KDS系统提升出品效率。</p>
+        </div>
+      </div>
+
+      <div class="risk-card">
+        <div class="risk-level mid">🟡中</div>
+        <div class="risk-content">
+          <h5>涮烤双品类出品复杂</h5>
+          <p>KDS系统分单+多工位协同，培训标准化出品流程，确保烤串区和涮锅区无缝配合。</p>
+        </div>
+      </div>
+
+      <div class="risk-card">
+        <div class="risk-level low">🟢低</div>
+        <div class="risk-content">
+          <h5>食材成本波动</h5>
+          <p>与稳定供应商签订长期合同，控制采购成本，涮锅品类毛利率较高可平衡烤串成本。</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<!-- ===== KPI ===== -->
+<section class="section section-dark">
+  <div class="section-head">
+    <div class="section-tag">📊 KPI 总表</div>
+    <h2 class="section-title">三阶段目标拆解</h2>
+    <p class="section-desc">从开业引爆到稳定盈利，每一步清晰可追踪</p>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <h5>大众点评评分</h5>
+      <div class="kpi-row">
+        <span>第1月 <span class="val">⭐4.5</span></span>
+        <span>第2月 <span class="val">⭐4.6</span></span>
+        <span>第3月 <span class="val">⭐4.6+</span></span>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <h5>月销订单</h5>
+      <div class="kpi-row">
+        <span>第1月 <span class="val">300单</span></span>
+        <span>第2月 <span class="val">450单</span></span>
+        <span>第3月 <span class="val">600单</span></span>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <h5>私域会员</h5>
+      <div class="kpi-row">
+        <span>第1月 <span class="val">300人</span></span>
+        <span>第2月 <span class="val">800人</span></span>
+        <span>第3月 <span class="val">1500人</span></span>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <h5>月营收</h5>
+      <div class="kpi-row">
+        <span>第1月 <span class="val">¥8万</span></span>
+        <span>第2月 <span class="val">¥12万</span></span>
+        <span>第3月 <span class="val">¥18万</span></span>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <h5>收藏量</h5>
+      <div class="kpi-row">
+        <span>第1月 <span class="val">300+</span></span>
+        <span>第2月 <span class="val">600+</span></span>
+        <span>第3月 <span class="val">1000+</span></span>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <h5>天拖烧烤排名</h5>
+      <div class="kpi-row">
+        <span>第1月 <span class="val">新店榜TOP10</span></span>
+        <span>第2月 <span class="val">烧烤榜TOP5</span></span>
+        <span>第3月 <span class="val">TOP2</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-box">
+    <div class="cta-tag">✦ 开启智慧经营 ✦</div>
+    <h3>立即合作 美团餐饮系统</h3>
+    <p class="cta-p">从开业第一天起，就赢在起跑线</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <span style="padding:10px 28px;background:linear-gradient(135deg,#5a8a3a,#7aaa5a);color:#0a0e08;border:none;border-radius:50px;font-size:13px;font-weight:600">🔥 立即开始合作</span>
+      <a href="tel:13332082013" style="padding:10px 28px;background:transparent;color:#7aaa5a;border:1px solid rgba(90,138,58,0.4);border-radius:50px;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:6px">📞 预约顾问：13332082013</a>
+    </div>
+    <div class="cta-stats">
+      <span><b>10万+</b> 合作商家</span>
+      <span><b>98%</b> 满意度</span>
+      <span><b>3天</b> 快速上线</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <h3>庭院涮烤坊</h3>
+  <p>天津南开区王顶堤街道华坪路67号</p>
+  <p style="font-size:12px;color:#4a5a3a">300㎡庭院风涮烤一体店 · 天拖夜市最具烟火气的深夜食堂</p>
+  <p class="phone">📞 项目负责人：娄苏 · 13332082013</p>
+  <div class="conf">
+    保密声明：本方案由美团餐饮系统天津直营团队专项定制，仅供庭院涮烤坊内部使用。本文件包含商业机密及专有信息，未经美团书面授权，严禁以任何形式复制、传播或向第三方披露。
+  </div>
+  <p style="font-size:11px;color:#3a4a2a">© 2025 美团餐饮系统天津直营团队 · 数字化解决方案</p>
+</footer>
+
+<script>
+function toggle(header) {
+  const ch = header.closest('.chapter');
+  const isActive = ch.classList.contains('active');
+  document.querySelectorAll('.chapter.active').forEach(c => {
+    if (c !== ch) c.classList.remove('active');
+  });
+  ch.classList.toggle('active');
+}
+</script>
+</body>
+</html>
